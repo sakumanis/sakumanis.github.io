@@ -41,6 +41,52 @@ summary:focus-visible{outline:3px solid #D9573F;outline-offset:-3px}
 .lang button[aria-pressed="true"]{background:#1E4631;color:#F6F0E0}
 /* Banner video */
 .video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent}
+
+/* Harga */
+.harga-grid{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:56px 26px}
+.kartu{position:relative;display:flex;flex-direction:column;background:#FBF7EC;border:3px solid #1E4631;border-radius:22px;padding:0 20px 24px}
+.kartu .foto{height:250px;margin:-34px 0 0;display:flex;align-items:flex-end;justify-content:center}
+.kartu .foto img{height:250px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(5px 6px 0 rgba(30,70,49,.22));transition:transform .2s ease}
+.kartu:nth-child(odd) .foto img{transform:rotate(-3deg)}.kartu:nth-child(even) .foto img{transform:rotate(3deg)}
+.kartu:hover .foto img{transform:rotate(0) scale(1.05)}
+.kartu h3{margin:20px 0 0;font-family:'Grandstander',sans-serif;font-weight:800;font-size:28px;line-height:1.1}
+.kartu .isi{margin:8px 0 0;font-size:16px;line-height:1.55;flex:1}
+.label-harga{align-self:flex-start;margin:20px 0 18px;position:relative;background:#FFFFFF;border:2.5px solid #1E4631;border-radius:8px 18px 18px 8px;padding:9px 18px 9px 34px;font-family:'Grandstander',sans-serif;font-weight:900;font-size:24px;line-height:1.1;transform:rotate(-2deg)}
+.label-harga::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-7px;border-radius:50%;border:2.5px solid #1E4631;background:#D9573F}
+.label-harga small{display:block;font-family:'Mali',sans-serif;font-weight:500;font-size:14px}
+.kartu .btn{display:block;text-align:center;text-decoration:none;background:#E8AC2E;border:3px solid #1E4631;border-radius:14px;padding:12px 14px;font-family:'Grandstander',sans-serif;font-weight:800;font-size:18px;box-shadow:5px 5px 0 #1E4631}
+/* Galeri */
+.tab{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
+.tab button,.lagi{font-family:'Grandstander',sans-serif;font-weight:800;font-size:18px;color:#1E4631;background:#FFFFFF;border:3px solid #1E4631;border-radius:999px;min-height:46px;padding:8px 20px;cursor:pointer}
+.tab button[aria-pressed="true"]{background:#1E4631;color:#F6F0E0}
+.galeri{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.ubin{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:block;width:100%}
+.ubin[hidden]{display:none}
+.ubin .bingkai{display:block;position:relative;aspect-ratio:4/5;border:3px solid #1E4631;border-radius:16px;overflow:hidden;background:#EFE6CC;transition:transform .15s ease,box-shadow .15s ease}
+.ubin:hover .bingkai{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #1E4631}
+.ubin img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.ubin .putar{position:absolute;right:10px;bottom:10px;width:52px;height:52px;border-radius:50%;background:#E8AC2E;border:3px solid #1E4631;display:flex;align-items:center;justify-content:center}
+.ubin .putar svg{width:20px;height:22px;margin-left:4px}
+.ubin .nama{display:block;margin-top:9px;font-weight:600;font-size:16px;line-height:1.35}
+.lagi{display:block;margin:36px auto 0;background:#9FCCA9}.lagi[hidden]{display:none}
+.layar{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#F6F0E0;font-family:'Mali',system-ui,sans-serif}
+.layar::backdrop{background:rgba(15,34,24,.94)}
+.layar .dalam{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;padding:16px}
+.layar .media{display:flex;justify-content:center;min-height:0}
+.layar video,.layar .media img{display:block;max-width:min(92vw,560px);max-height:78vh;border:4px solid #F6F0E0;border-radius:20px;background:#0F2218}
+.layar .judul{margin:0;font-weight:600;font-size:19px;text-align:center}
+.layar .tombol{display:flex;gap:12px}
+.layar .tombol button{font-family:'Grandstander',sans-serif;font-weight:800;font-size:17px;min-height:46px;padding:8px 20px;color:#1E4631;background:#E8AC2E;border:3px solid #F6F0E0;border-radius:999px;cursor:pointer}
+.layar .tombol .tutup{background:#F6F0E0}
+.tab button:focus-visible,.ubin:focus-visible,.lagi:focus-visible,.layar button:focus-visible{outline:3px solid #D9573F;outline-offset:4px;border-radius:16px}
+/* Tombol tanya melayang */
+.tanya-wa{position:fixed;right:18px;bottom:16px;z-index:20;display:flex;align-items:center;text-decoration:none;font-family:'Mali',system-ui,sans-serif}
+.tanya-wa span{background:#FFFFFF;border:3px solid #1E4631;border-radius:16px 16px 4px 16px;padding:9px 15px;font-weight:600;font-size:16px;margin:0 4px 34px 0}
+.tanya-wa img{width:92px;height:92px;object-fit:contain;transition:transform .2s ease}
+.tanya-wa:hover img{transform:rotate(-8deg) scale(1.06)}
+@media (max-width:900px){.galeri{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.galeri{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.tanya-wa{right:8px;bottom:8px}.tanya-wa span{display:none}.tanya-wa img{width:76px;height:76px}.ubin .putar{width:44px;height:44px}.layar .tombol{gap:8px}.layar .tombol button{font-size:15px;padding:8px 13px}}
+@media (prefers-reduced-motion: reduce){.kartu .foto img,.ubin .bingkai,.tanya-wa img{transition:none}}
 </style>
 </head>
 <body>
@@ -54,6 +100,7 @@ summary:focus-visible{outline:3px solid #D9573F;outline-offset:-3px}
 </a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 17px; font-weight: 500">
 <a href="#isi" style="text-decoration: none">Isi saku</a>
+<a href="#harga" style="text-decoration: none">Harga</a>
 <a href="#galeri" style="text-decoration: none">Galeri</a>
 <a href="#cara" style="text-decoration: none">Cara pesan</a>
 <a href="#tanya" style="text-decoration: none">Tanya-tanya</a>
@@ -153,6 +200,46 @@ summary:focus-visible{outline:3px solid #D9573F;outline-offset:-3px}
 </div>
 </section>
 
+<!-- HARGA PER PCS
+  Angkanya diisi di bagian "HARGA" di dalam <script> paling bawah.
+  Selama masih kosong, labelnya tetap "Rp malu-malu" dan tombolnya mengarah ke WhatsApp.
+-->
+<section id="harga" style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 24px">
+<h2 style="margin: 0; font-family: 'Grandstander', sans-serif; font-weight: 900; font-size: clamp(36px, 4.6vw, 56px); letter-spacing: -1px; line-height: 1.05">Harganya berapa?</h2>
+<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.6; max-width: 52ch">Harganya agak pemalu. Pilih sakunya, nanti kami bisikin lewat WhatsApp. Tanya doang juga boleh, nggak gigit kok.</p>
+<div class="harga-grid">
+<article class="kartu">
+<div class="foto"><img src="galeri/saku/pink.webp" alt="Paket Si Pink" loading="lazy"></div>
+<h3>Si Pink</h3>
+<p class="isi">Momogi, Cho Cho Lollipop, susu Clevo stroberi, lolipop, 2 jelly, 2 Mentos</p>
+<p class="label-harga" data-harga="pink">Rp malu-malu<small>per pcs, bisikin di WA</small></p>
+<a class="btn" href="https://wa.me/6288803106628?text=Halo%20Saku%20Manis%21%20Bisikin%20dong%20harga%20Si%20Pink%20per%20pcs.%20Aku%20mau%20pesan%20...%20pcs.">Bisikin harganya</a>
+</article>
+<article class="kartu">
+<div class="foto"><img src="galeri/saku/cokelat.webp" alt="Paket Si Cokelat" loading="lazy"></div>
+<h3>Si Cokelat</h3>
+<p class="isi">Top, Siip, Cho Cho Lollipop, susu Clevo cokelat, lolipop, 2 Mentos</p>
+<p class="label-harga" data-harga="cokelat">Rp malu-malu<small>per pcs, bisikin di WA</small></p>
+<a class="btn" href="https://wa.me/6288803106628?text=Halo%20Saku%20Manis%21%20Bisikin%20dong%20harga%20Si%20Cokelat%20per%20pcs.%20Aku%20mau%20pesan%20...%20pcs.">Bisikin harganya</a>
+</article>
+<article class="kartu">
+<div class="foto"><img src="galeri/saku/ijo.webp" alt="Paket Si Ijo" loading="lazy"></div>
+<h3>Si Ijo</h3>
+<p class="isi">Biskitop, Bori Bori, Yupi, sari kacang ijo, 2 Mentos</p>
+<p class="label-harga" data-harga="ijo">Rp malu-malu<small>per pcs, bisikin di WA</small></p>
+<a class="btn" href="https://wa.me/6288803106628?text=Halo%20Saku%20Manis%21%20Bisikin%20dong%20harga%20Si%20Ijo%20per%20pcs.%20Aku%20mau%20pesan%20...%20pcs.">Bisikin harganya</a>
+</article>
+<article class="kartu">
+<div class="foto"><img src="galeri/saku/siap-sedia.webp" alt="Paket Si Siap Sedia" loading="lazy"></div>
+<h3>Si Siap Sedia</h3>
+<p class="isi">Antangin, vitamin C, madu, plester lucu, minyak kayu putih</p>
+<p class="label-harga" data-harga="siap-sedia">Rp malu-malu<small>per pcs, bisikin di WA</small></p>
+<a class="btn" href="https://wa.me/6288803106628?text=Halo%20Saku%20Manis%21%20Bisikin%20dong%20harga%20Si%20Siap%20Sedia%20per%20pcs.%20Aku%20mau%20pesan%20...%20pcs.">Bisikin harganya</a>
+</article>
+</div>
+<p style="margin: 40px 0 0; font-size: 17px; line-height: 1.6">Butuh 10 saku atau lebih buat acara? <a href="https://wa.me/6288803106628?text=Halo%20Saku%20Manis%21%20Aku%20mau%20tanya%20harga%20buat%2010%20saku%20atau%20lebih.%20Acaranya%20...%20tanggal%20..." style="font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 2px">Ceritain acaranya di sini</a></p>
+</section>
+
 <!-- BUAT SIAPA -->
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 40px">
 <h2 style="margin: 0; font-family: 'Grandstander', sans-serif; font-weight: 900; font-size: clamp(36px, 4.6vw, 56px); letter-spacing: -1px; line-height: 1.05">Enaknya dikirim ke…</h2>
@@ -166,25 +253,32 @@ summary:focus-visible{outline:3px solid #D9573F;outline-offset:-3px}
 </div>
 </section>
 
-<!-- GALERI (segera hadir) -->
+<!-- GALERI
+  Daftar foto dan videonya ada di bagian "GALERI" di dalam <script> paling bawah.
+-->
 <section id="galeri" style="max-width: 1180px; margin: 0 auto; padding: 80px 24px 40px">
 <h2 style="margin: 0; font-family: 'Grandstander', sans-serif; font-weight: 900; font-size: clamp(36px, 4.6vw, 56px); letter-spacing: -1px; line-height: 1.05">Galeri saku</h2>
-<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.6; max-width: 52ch">Foto dan video saku-saku kami lagi disiapkan. Sabar ya, sebentar lagi muncul di sini.</p>
-<div style="position: relative; margin-top: 40px">
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 16px)">
-<div style="aspect-ratio: 4 / 3; background: #EFE6CC; border: 3px dashed #1E4631; border-radius: 14px"></div>
-<div style="aspect-ratio: 4 / 3; background: #DCEBDD; border: 3px dashed #1E4631; border-radius: 14px"></div>
-<div style="aspect-ratio: 4 / 3; background: #EFE6CC; border: 3px dashed #1E4631; border-radius: 14px"></div>
-<div style="aspect-ratio: 4 / 3; background: #DCEBDD; border: 3px dashed #1E4631; border-radius: 14px"></div>
-<div style="aspect-ratio: 4 / 3; background: #EFE6CC; border: 3px dashed #1E4631; border-radius: 14px"></div>
-<div style="aspect-ratio: 4 / 3; background: #DCEBDD; border: 3px dashed #1E4631; border-radius: 14px"></div>
+<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.6; max-width: 52ch">Pencet aja, bisa diputar. Hati-hati, habis nonton biasanya laper.</p>
+<div class="tab" role="group" aria-label="Pilih isi galeri">
+<button type="button" data-tab="video" aria-pressed="true">Video</button>
+<button type="button" data-tab="gerak" aria-pressed="false">Foto bergerak</button>
+<button type="button" data-tab="foto" aria-pressed="false">Foto</button>
 </div>
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 16px; text-align: center">
-<p style="margin: 0; background: #E8AC2E; border: 3px solid #1E4631; border-radius: 16px; padding: 14px 30px; box-shadow: 6px 6px 0 #1E4631; font-family: 'Grandstander', sans-serif; font-weight: 900; font-size: clamp(28px, 4vw, 44px); transform: rotate(-4deg)">Segera hadir</p>
-<a href="https://www.instagram.com/sakumns/" style="background: #F6F0E0; border-radius: 10px; padding: 6px 12px; font-weight: 600; font-size: 18px; text-underline-offset: 5px; text-decoration-thickness: 2px">Sementara itu, intip Instagram kami</a>
-</div>
-</div>
+<div class="galeri" id="daftar-galeri"></div>
+<button type="button" class="lagi" id="galeri-lagi" hidden>Lihat yang lain</button>
 </section>
+
+<dialog class="layar" id="layar" aria-label="Pemutar galeri">
+<div class="dalam">
+<div class="media" id="layar-media"></div>
+<p class="judul" id="layar-judul"></p>
+<div class="tombol">
+<button type="button" id="layar-mundur">Sebelumnya</button>
+<button type="button" class="tutup" id="layar-tutup">Tutup</button>
+<button type="button" id="layar-maju">Berikutnya</button>
+</div>
+</div>
+</dialog>
 
 <!-- CARA PESAN -->
 <section id="cara" style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 96px">
@@ -266,7 +360,153 @@ summary:focus-visible{outline:3px solid #D9573F;outline-offset:-3px}
 </footer>
 
 </div>
+
+<!-- TOMBOL TANYA MELAYANG -->
+<a class="tanya-wa" href="https://wa.me/6288803106628?text=Halo%20Saku%20Manis%21%20Aku%20mau%20tanya-tanya%20dulu%2C%20boleh%3F" aria-label="Tanya lewat WhatsApp"><span>Tanya dulu, yuk!</span><img src="galeri/saku/maskot.webp" alt=""></a>
 <script>
+// ===== HARGA PER PCS =====
+// Isi angkanya saja, tanpa titik. Contoh: 'pink': 15000
+// Kalau masih 0, yang tampil label "Rp malu-malu" dan tombol tanya ke WhatsApp.
+var HARGA = {
+  'pink': 0,
+  'cokelat': 0,
+  'ijo': 0,
+  'siap-sedia': 0
+};
+document.querySelectorAll('[data-harga]').forEach(function (el) {
+  var angka = HARGA[el.dataset.harga];
+  if (!angka) return;
+  el.innerHTML = 'Rp' + String(angka).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '<small>per pcs</small>';
+  var tombol = el.parentNode.querySelector('.btn');
+  var nama = el.parentNode.querySelector('h3').textContent;
+  tombol.textContent = 'Pesan yang ini';
+  tombol.href = 'https://wa.me/6288803106628?text=' + encodeURIComponent('Halo Saku Manis! Aku mau pesan ' + nama + ' ... pcs. Kirimnya ke ...');
+});
+
+// ===== GALERI =====
+// Mau nambah? Taruh filenya di folder "galeri", lalu tambah satu baris di sini:
+// [jenis, file, gambar sampul, judul]    jenis: 'video', 'gerak', atau 'foto'
+var GALERI = [
+  ['video', 'video/01-tes-kepribadian-jajan.mp4', 'poster/video-01-tes-kepribadian-jajan.jpg', 'Tes kepribadian jajan'],
+  ['video', 'video/02-isi-chat-perut.mp4', 'poster/video-02-isi-chat-perut.jpg', 'Isi chat perut'],
+  ['video', 'video/03-berita-jajan.mp4', 'poster/video-03-berita-jajan.jpg', 'Berita jajan'],
+  ['video', 'video/04-spesies-langka.mp4', 'poster/video-04-spesies-langka.jpg', 'Spesies langka'],
+  ['video', 'video/05-laper-vs-saku-manis.mp4', 'poster/video-05-laper-vs-saku-manis.jpg', 'Laper vs Saku Manis'],
+  ['video', 'video/06-saku-fashion-week.mp4', 'poster/video-06-saku-fashion-week.jpg', 'Saku Fashion Week'],
+  ['video', 'video/07-cara-ngemil-diam-diam.mp4', 'poster/video-07-cara-ngemil-diam-diam.jpg', 'Cara ngemil diam-diam'],
+  ['video', 'video/08-momogi-yang-tertukar.mp4', 'poster/video-08-momogi-yang-tertukar.jpg', 'Momogi yang tertukar'],
+  ['video', 'video/09-rekap-jajan-2026.mp4', 'poster/video-09-rekap-jajan-2026.jpg', 'Rekap jajan 2026'],
+  ['video', 'video/10-tebak-jajan.mp4', 'poster/video-10-tebak-jajan.jpg', 'Tebak jajan'],
+  ['video', 'video/11-ramalan-jajan.mp4', 'poster/video-11-ramalan-jajan.jpg', 'Ramalan jajan'],
+  ['gerak', 'gerak/01-hujan-jajan.mp4', 'poster/gerak-01-hujan-jajan.jpg', 'Hujan jajan'],
+  ['gerak', 'gerak/02-jangan-dipencet.mp4', 'poster/gerak-02-jangan-dipencet.jpg', 'Jangan dipencet'],
+  ['gerak', 'gerak/03-pura-pura.mp4', 'poster/gerak-03-pura-pura.jpg', 'Pura-pura jadi kotak'],
+  ['gerak', 'gerak/04-tim-mana-putar.mp4', 'poster/gerak-04-tim-mana-putar.jpg', 'Kamu tim mana?'],
+  ['gerak', 'gerak/05-joget.mp4', 'poster/gerak-05-joget.jpg', 'Joget dulu'],
+  ['gerak', 'gerak/06-dicari-kabur.mp4', 'poster/gerak-06-dicari-kabur.jpg', 'Buronan kabur'],
+  ['gerak', 'gerak/07-balapan.mp4', 'poster/gerak-07-balapan.jpg', 'Balapan ke perut'],
+  ['gerak', 'gerak/08-niat-kenyataan.mp4', 'poster/gerak-08-niat-kenyataan.jpg', 'Niat vs kenyataan'],
+  ['gerak', 'gerak/09-cari-jodoh.mp4', 'poster/gerak-09-cari-jodoh.jpg', 'Cari jodoh'],
+  ['gerak', 'gerak/10-struk-jalan.mp4', 'poster/gerak-10-struk-jalan.jpg', 'Struk kejujuran'],
+  ['gerak', 'gerak/11-tata-surya.mp4', 'poster/gerak-11-tata-surya.jpg', 'Tata surya jajan'],
+  ['gerak', 'gerak/12-ninu-ninu.mp4', 'poster/gerak-12-ninu-ninu.jpg', 'Ninu ninu'],
+  ['foto', 'foto/asli-pink.jpg', 'foto/asli-pink.jpg', 'Si Pink, foto asli'],
+  ['foto', 'foto/asli-cokelat.jpg', 'foto/asli-cokelat.jpg', 'Si Cokelat, foto asli'],
+  ['foto', 'foto/asli-ijo.jpg', 'foto/asli-ijo.jpg', 'Si Ijo, foto asli'],
+  ['foto', 'foto/asli-siap-sedia.jpg', 'foto/asli-siap-sedia.jpg', 'Si Siap Sedia, foto asli'],
+  ['foto', 'foto/01-katalog-pink.jpg', 'foto/01-katalog-pink.jpg', 'Isi Si Pink'],
+  ['foto', 'foto/02-katalog-cokelat.jpg', 'foto/02-katalog-cokelat.jpg', 'Isi Si Cokelat'],
+  ['foto', 'foto/03-katalog-ijo.jpg', 'foto/03-katalog-ijo.jpg', 'Isi Si Ijo'],
+  ['foto', 'foto/04-katalog-siap-sedia.jpg', 'foto/04-katalog-siap-sedia.jpg', 'Isi Si Siap Sedia'],
+  ['foto', 'foto/05-kamu-tim-mana.jpg', 'foto/05-kamu-tim-mana.jpg', 'Pilih timmu'],
+  ['foto', 'foto/06-niat-vs-kenyataan.jpg', 'foto/06-niat-vs-kenyataan.jpg', 'Niatnya satu aja'],
+  ['foto', 'foto/07-isi-saku-ijo.jpg', 'foto/07-isi-saku-ijo.jpg', 'Bedah saku ijo'],
+  ['foto', 'foto/08-p3k-lucu.jpg', 'foto/08-p3k-lucu.jpg', 'P3K'],
+  ['foto', 'foto/09-cari-jodoh.jpg', 'foto/09-cari-jodoh.jpg', 'Jodohmu di saku'],
+  ['foto', 'foto/10-dicari.jpg', 'foto/10-dicari.jpg', 'Dicari: terlalu manis'],
+  ['foto', 'foto/11-struk-kejujuran.jpg', 'foto/11-struk-kejujuran.jpg', 'Struk jajan'],
+  ['foto', 'foto/12-bingo-jajan.jpg', 'foto/12-bingo-jajan.jpg', 'Bingo jajan']
+];
+(function () {
+  var wadah = document.getElementById('daftar-galeri');
+  var layar = document.getElementById('layar');
+  var media = document.getElementById('layar-media');
+  var judul = document.getElementById('layar-judul');
+  var lagi = document.getElementById('galeri-lagi');
+  var AWAL = 8, tab = 'video', semua = false, posisi = 0;
+
+  var ubin = GALERI.map(function (g, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ubin';
+    b.innerHTML = '<span class="bingkai"><img alt="" loading="lazy">' +
+      (g[0] === 'foto' ? '' : '<span class="putar"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2L18 11L2 20Z" fill="#1E4631" stroke="#1E4631" stroke-width="3" stroke-linejoin="round"/></svg></span>') +
+      '</span><span class="nama"></span>';
+    b.querySelector('img').src = 'galeri/' + g[2];
+    b.querySelector('.nama').textContent = g[3];
+    b.addEventListener('click', function () { buka(i); });
+    wadah.appendChild(b);
+    return b;
+  });
+
+  function tampil() {
+    var n = 0;
+    GALERI.forEach(function (g, i) {
+      var cocok = g[0] === tab;
+      if (cocok) n++;
+      ubin[i].hidden = !cocok || (!semua && n > AWAL);
+    });
+    lagi.hidden = semua || n <= AWAL;
+  }
+  document.querySelectorAll('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tab = b.dataset.tab; semua = false; tampil();
+      document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  lagi.addEventListener('click', function () { semua = true; tampil(); });
+
+  function isi(i) {
+    posisi = i;
+    var g = GALERI[i], nama = ubin[i].querySelector('.nama').textContent, el;
+    media.innerHTML = '';
+    if (g[0] === 'foto') {
+      el = document.createElement('img');
+      el.alt = nama;
+    } else {
+      el = document.createElement('video');
+      el.controls = true; el.playsInline = true; el.poster = 'galeri/' + g[2];
+      el.loop = g[0] === 'gerak';
+    }
+    el.src = 'galeri/' + g[1];
+    media.appendChild(el);
+    judul.textContent = nama;
+    if (el.play) { var p = el.play(); if (p) p.catch(function () {}); }
+  }
+  function buka(i) {
+    var v = document.getElementById('video-pembukaan');
+    if (v) v.pause();
+    layar.showModal();
+    isi(i);
+  }
+  function geser(arah) {
+    var satu = [];
+    GALERI.forEach(function (g, i) { if (g[0] === GALERI[posisi][0]) satu.push(i); });
+    isi(satu[(satu.indexOf(posisi) + arah + satu.length) % satu.length]);
+  }
+  document.getElementById('layar-maju').addEventListener('click', function () { geser(1); });
+  document.getElementById('layar-mundur').addEventListener('click', function () { geser(-1); });
+  document.getElementById('layar-tutup').addEventListener('click', function () { layar.close(); });
+  layar.addEventListener('click', function (e) { if (e.target.className === 'dalam') layar.close(); });
+  layar.addEventListener('close', function () { media.innerHTML = ''; });
+  layar.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'ArrowRight') geser(1);
+    if (e.key === 'ArrowLeft') geser(-1);
+  });
+  tampil();
+})();
+
 // ===== Terjemahan Indonesia -> English =====
 // Kiri: teks Indonesia PERSIS seperti di halaman. Kanan: versi Inggrisnya.
 // Kalau kamu ubah teks Indonesia di HTML, ubah juga teks kirinya di sini.
@@ -319,9 +559,74 @@ var EN = {
   "diri sendiri, kenapa nggak": "yourself, why not",
 
   "Galeri saku": "Pouch gallery",
-  "Foto dan video saku-saku kami lagi disiapkan. Sabar ya, sebentar lagi muncul di sini.": "Photos and videos of our pouches are on their way. Hang tight, they'll show up here soon.",
-  "Segera hadir": "Coming soon",
-  "Sementara itu, intip Instagram kami": "Meanwhile, peek at our Instagram",
+  "Harga": "Prices",
+  "Harganya berapa?": "How much is it?",
+  "Harganya agak pemalu. Pilih sakunya, nanti kami bisikin lewat WhatsApp. Tanya doang juga boleh, nggak gigit kok.": "Our prices are a little shy. Pick a pouch and we'll whisper it to you on WhatsApp. Just asking is fine too, we don't bite.",
+  "Si Pink": "The Pink One",
+  "Si Cokelat": "The Chocolate One",
+  "Si Ijo": "The Green One",
+  "Si Siap Sedia": "The Ready One",
+  "Momogi, Cho Cho Lollipop, susu Clevo stroberi, lolipop, 2 jelly, 2 Mentos": "Momogi, Cho Cho Lollipop, Clevo strawberry milk, a lollipop, 2 jellies, 2 Mentos",
+  "Top, Siip, Cho Cho Lollipop, susu Clevo cokelat, lolipop, 2 Mentos": "Top, Siip, Cho Cho Lollipop, Clevo chocolate milk, a lollipop, 2 Mentos",
+  "Biskitop, Bori Bori, Yupi, sari kacang ijo, 2 Mentos": "Biskitop, Bori Bori, Yupi, mung bean drink, 2 Mentos",
+  "Antangin, vitamin C, madu, plester lucu, minyak kayu putih": "Antangin, vitamin C, honey, cute plasters, eucalyptus oil",
+  "Rp malu-malu": "Rp too shy",
+  "per pcs, bisikin di WA": "each, ask us on WhatsApp",
+  "per pcs": "each",
+  "Bisikin harganya": "Whisper me the price",
+  "Pesan yang ini": "Order this one",
+  "Butuh 10 saku atau lebih buat acara?": "Need 10 pouches or more for an event?",
+  "Ceritain acaranya di sini": "Tell us about it here",
+  "Pencet aja, bisa diputar. Hati-hati, habis nonton biasanya laper.": "Go ahead and press play. Careful, watching usually makes you hungry.",
+  "Pilih isi galeri": "Choose what to see",
+  "Foto bergerak": "Moving photos",
+  "Foto": "Photos",
+  "Lihat yang lain": "Show more",
+  "Pemutar galeri": "Gallery player",
+  "Sebelumnya": "Previous",
+  "Tutup": "Close",
+  "Berikutnya": "Next",
+  "Tanya dulu, yuk!": "Ask us first!",
+  "Tanya lewat WhatsApp": "Ask on WhatsApp",
+  "Tes kepribadian jajan": "Snack personality test",
+  "Isi chat perut": "Chatting with my stomach",
+  "Berita jajan": "Snack news",
+  "Spesies langka": "A rare species",
+  "Laper vs Saku Manis": "Hunger vs Saku Manis",
+  "Saku Fashion Week": "Pouch Fashion Week",
+  "Cara ngemil diam-diam": "How to snack quietly",
+  "Momogi yang tertukar": "The switched Momogi",
+  "Rekap jajan 2026": "2026 snack recap",
+  "Tebak jajan": "Guess the snack",
+  "Ramalan jajan": "Snack horoscope",
+  "Hujan jajan": "Raining snacks",
+  "Jangan dipencet": "Do not press",
+  "Pura-pura jadi kotak": "Pretending to be a box",
+  "Kamu tim mana?": "Which team are you?",
+  "Joget dulu": "Dance first",
+  "Buronan kabur": "The suspect escaped",
+  "Balapan ke perut": "Race to the tummy",
+  "Niat vs kenyataan": "Plan vs reality",
+  "Cari jodoh": "Looking for a match",
+  "Struk kejujuran": "The honest receipt",
+  "Tata surya jajan": "The snack solar system",
+  "Ninu ninu": "Wee-woo wee-woo",
+  "Si Pink, foto asli": "The Pink One, as it is",
+  "Si Cokelat, foto asli": "The Chocolate One, as it is",
+  "Si Ijo, foto asli": "The Green One, as it is",
+  "Si Siap Sedia, foto asli": "The Ready One, as it is",
+  "Isi Si Pink": "Inside the Pink One",
+  "Isi Si Cokelat": "Inside the Chocolate One",
+  "Isi Si Ijo": "Inside the Green One",
+  "Isi Si Siap Sedia": "Inside the Ready One",
+  "Pilih timmu": "Pick your team",
+  "Niatnya satu aja": "Just one, I swear",
+  "Bedah saku ijo": "The green pouch, unpacked",
+  "P3K": "First aid",
+  "Jodohmu di saku": "Your match is in a pouch",
+  "Dicari: terlalu manis": "Wanted: too sweet",
+  "Struk jajan": "Snack receipt",
+  "Bingo jajan": "Snack bingo",
 
   "Cara pesannya gampang": "Ordering is easy",
   "Pilih saku": "Pick a pouch",
@@ -338,7 +643,7 @@ var EN = {
   "Bisa tambah kartu ucapan?": "Can I add a greeting card?",
   "Bisa banget. Kirim aja pesannya waktu chat, nanti kami tulis di kartu dan diselipin ke dalam saku.": "Of course. Send us your message when you chat with us, and we'll write it on a card and tuck it into the pouch.",
   "Minimal pesan berapa?": "Is there a minimum order?",
-  "Satu saku juga boleh. Untuk pesanan banyak (hampers kantor atau goodie bag acara), minimal 10 saku dan pesan paling lambat 3 hari sebelumnya.": "Even one pouch is fine. For bulk orders (office hampers or event goodie bags), the minimum is 10 pouches, ordered at least 3 days in advance.",
+  "Satu saku juga boleh. Untuk pesanan banyak (hampers kantor atau goodie bag acara), minimal 10 saku dan pesan paling lambat 14 hari sebelumnya.": "Even one pouch is fine. For bulk orders (office hampers or event goodie bags), the minimum is 10 pouches, ordered at least 14 days in advance.",
   "Obatnya aman?": "Are the remedies safe?",
   "Kami cuma pakai obat-obatan ringan yang dijual bebas, masih tersegel dari pabrik, dan kami cek tanggal kedaluwarsanya. Kalau penerima punya alergi atau kondisi tertentu, kabari kami biar isinya disesuaikan.": "We only use gentle over-the-counter remedies, still factory-sealed, and we check every expiry date. If the recipient has an allergy or a health condition, let us know and we'll adjust what goes inside.",
   "Bisa dikirim ke luar kota?": "Can you ship outside the city?",
